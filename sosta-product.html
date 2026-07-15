@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">تفاصيل المنتج | SOSTA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy-deep:#0A2540; --navy:#12406B; --ocean:#2E6F9E; --foam:#A9C6DD;
+  --bg:#EDEFF2; --ink:#16222E; --muted:#5b6673; --line:#dfe3e8; --maxw:1180px;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ font-family:'Tajawal',sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; }
+h1,h2,.font-display{ font-family:'Cairo',sans-serif; }
+a{ text-decoration:none; color:inherit; }
+.wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:24px; }
+
+header{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.nav{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+.logo{ font-family:'Cairo',sans-serif; font-weight:900; font-size:1.5rem; letter-spacing:1px; color:var(--navy-deep); }
+.logo span{ color:var(--ocean); }
+.back{ font-family:'Cairo',sans-serif; font-weight:700; font-size:.9rem; color:var(--muted); }
+.back:hover{ color:var(--ocean); }
+
+.product{ padding:50px 0 90px; }
+.product-grid{ display:grid; grid-template-columns:.85fr 1fr; gap:56px; align-items:start; }
+.gallery{ background:#fff; border:1px solid var(--line); border-radius:22px; padding:30px; position:sticky; top:100px; }
+.gallery .worn{ aspect-ratio:3/4.6; display:grid; place-items:center; }
+.gallery svg{ width:100%; height:100%; }
+.gallery-caption{ text-align:center; color:var(--muted); font-size:.85rem; margin-top:10px; }
+
+.info .cat{ font-family:'Cairo',sans-serif; font-weight:700; color:var(--ocean); font-size:.85rem; }
+.info h1{ font-size:clamp(1.6rem,3vw,2.3rem); color:var(--navy-deep); margin:8px 0 14px; }
+.info .price{ font-family:'Cairo',sans-serif; font-weight:900; font-size:1.6rem; color:var(--ink); margin-bottom:20px; }
+.info .price small{ font-size:.8rem; color:var(--muted); font-weight:500; }
+.info .desc{ color:var(--muted); font-size:1.05rem; max-width:520px; }
+
+.swatch-row{ display:flex; align-items:center; gap:10px; margin-top:26px; }
+.swatch{ width:34px; height:34px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); }
+
+.sizes{ margin-top:24px; }
+.sizes .label{ font-family:'Cairo',sans-serif; font-weight:700; font-size:.9rem; margin-bottom:10px; display:block; }
+.size-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.size-chip{ font-family:'Cairo',sans-serif; font-weight:700; padding:9px 18px; border-radius:10px; border:1.5px solid var(--line); background:#fff; cursor:pointer; }
+.size-chip.active{ border-color:var(--navy-deep); background:var(--navy-deep); color:#fff; }
+
+.actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+.btn{ font-family:'Cairo',sans-serif; font-weight:800; padding:15px 28px; border-radius:999px; cursor:pointer; border:2px solid transparent; display:inline-block; }
+.btn-primary{ background:var(--navy-deep); color:#fff; }
+.btn-ghost{ border-color:var(--navy-deep); color:var(--navy-deep); }
+
+.trust-mini{ display:flex; gap:22px; margin-top:34px; flex-wrap:wrap; color:var(--muted); font-size:.85rem; }
+
+/* منتجات مشابهة */
+.related{ margin-top:80px; }
+.related h2{ font-size:1.5rem; color:var(--navy-deep); margin-bottom:20px; }
+.related-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.rcard{ background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:.2s; }
+.rcard:hover{ transform:translateY(-4px); }
+.rcard-img{ aspect-ratio:3/4; background:linear-gradient(180deg,#f6f7f9,#eef1f4); display:grid; place-items:center; padding:10px; }
+.rcard-img svg{ width:100%; height:100%; }
+.rcard-body{ padding:12px 14px 16px; }
+.rcard-name{ font-family:'Cairo',sans-serif; font-weight:700; font-size:.92rem; color:var(--navy-deep); }
+.rcard-price{ font-family:'Cairo',sans-serif; font-weight:900; margin-top:4px; }
+
+footer{ background:var(--navy-deep); color:rgba(255,255,255,.7); padding:36px 0; text-align:center; font-size:.9rem; }
+footer b{ color:#fff; }
+
+@media (max-width:900px){
+  .product-grid{ grid-template-columns:1fr; }
+  .gallery{ position:static; max-width:360px; margin-inline:auto; }
+  .related-grid{ grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="sosta-index.html" class="logo">SOS<span>TA</span></a>
+    <a href="sosta-index.html#shop" class="back">← رجوع للمتجر</a>
+  </div>
+</header>
+
+<section class="product">
+  <div class="wrap product-grid">
+
+    <div class="gallery">
+      <div class="worn" id="wornImg"></div>
+      <div class="gallery-caption">شكل القطعة وهي ملبوسة</div>
+    </div>
+
+    <div class="info">
+      <div class="cat" id="pCat"></div>
+      <h1 id="pName"></h1>
+      <div class="price" id="pPrice"></div>
+      <p class="desc" id="pDesc"></p>
+
+      <div class="swatch-row">
+        <span class="swatch" id="pSwatch"></span>
+        <span style="color:var(--muted); font-size:.9rem;">اللون المتاح</span>
+      </div>
+
+      <div class="sizes">
+        <span class="label">اختار المقاس</span>
+        <div class="size-row" id="sizeRow"></div>
+      </div>
+
+      <div class="actions">
+        <a href="#" id="orderBtn" target="_blank" rel="noopener" class="btn btn-primary">اطلب عن طريق واتساب</a>
+        <a href="sosta-index.html#shop" class="btn btn-ghost">تصفّح قطع تانية</a>
+      </div>
+
+      <div class="trust-mini">
+        <span>🚚 توصيل لكل المحافظات</span>
+        <span>💵 الدفع عند الاستلام</span>
+        <span>🔄 استبدال خلال 14 يوم</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap related">
+    <h2>ممكن يعجبك كمان</h2>
+    <div class="related-grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>SOSTA</b> — سوستة للملابس الرجالي · © 2026</div>
+</footer>
+
+<script src="products-data.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get('id'));
+const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+let selectedSize = 'M';
+
+// تعبئة بيانات المنتج
+document.getElementById('pageTitle').textContent = product.name + ' | SOSTA';
+document.getElementById('wornImg').innerHTML = productMedia(product, true);
+document.getElementById('pCat').textContent = product.category;
+document.getElementById('pName').textContent = product.name;
+document.getElementById('pPrice').innerHTML = product.price + ' <small>ج.م</small>';
+document.getElementById('pDesc').textContent = product.desc;
+document.getElementById('pSwatch').style.background = product.color;
+document.getElementById('pSwatch').style.borderColor = (product.color === '#FFFFFF') ? '#dfe3e8' : '#fff';
+
+// المقاسات
+const sizeRow = document.getElementById('sizeRow');
+['S','M','L','XL'].forEach(size => {
+  const chip = document.createElement('button');
+  chip.className = 'size-chip' + (size === selectedSize ? ' active' : '');
+  chip.textContent = size;
+  chip.onclick = () => {
+    selectedSize = size;
+    document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    updateOrderLink();
+  };
+  sizeRow.appendChild(chip);
+});
+
+// زرار الواتساب — بيبني رسالة جاهزة فيها اسم المنتج والمقاس
+function updateOrderLink(){
+  const msg = encodeURIComponent(`عايز أطلب: ${product.name} - مقاس ${selectedSize} - السعر ${product.price} ج.م`);
+  document.getElementById('orderBtn').href = `https://wa.me/201000000000?text=${msg}`;
+}
+updateOrderLink();
+
+// منتجات مشابهة (نفس القسم، من غير المنتج الحالي)
+const relatedGrid = document.getElementById('relatedGrid');
+PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0,4).forEach(p => {
+  const card = document.createElement('a');
+  card.href = `sosta-product.html?id=${p.id}`;
+  card.className = 'rcard';
+  card.innerHTML = `
+    <div class="rcard-img">${productMedia(p, false)}</div>
+    <div class="rcard-body">
+      <div class="rcard-name">${p.name}</div>
+      <div class="rcard-price">${p.price} ج.م</div>
+    </div>`;
+  relatedGrid.appendChild(card);
+});
+</script>
+
+</body>
+</html>
